@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub 每日工作日记"
-  short_description: "追踪跨日交付，并总结 GitHub 工作的项目位置与价值"
-  default_prompt: "使用 $gh-daily-work-journal 追踪我今天的完整 GitHub 活动与跨日 PR 交付，结合代码和项目背景总结工作、困难、项目价值及下一步。"
+  short_description: "按项目记录有独立价值的 GitHub 工作，先讲场景，再写成果和可复用经验"
+  default_prompt: "使用 $gh-daily-work-journal 总结我今天的 GitHub 工作，按项目分组，保留有独立价值的事项，先讲场景和动机，再写重点与有依据的可复用经验。"
