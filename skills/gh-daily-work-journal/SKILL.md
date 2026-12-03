@@ -1,12 +1,17 @@
 ---
 name: gh-daily-work-journal
 disable-model-invocation: true
-description: Generate a Chinese work diary from a GitHub user's complete recent activity by using the local GitHub CLI (`gh`) and reading relevant diffs, final source context, tests, project documentation, and cross-day delivery transitions. Cover authored and committed code plus issues, pull requests created earlier but merged today, reviews, comments, replies, pushes, and other events across personal repositories, organizations, and external open-source projects. Organize the result into compact, medium-detail memory cues that distinguish accomplishments, difficulties, project position and value, learning, and next steps, with every mentioned GitHub object linked through natural descriptive text. Group the themes by project under second-level headings so one project's work stays contiguous instead of interleaving with another, keep related projects adjacent, and nest a contained sub-project under its host project as a third-level heading. Use when the user asks to summarize today's or specified days' GitHub work, create diary text, recall code changes and decisions, identify challenges, track cross-day PR delivery, or explain each change's role and value in the project.
+description: Generate or revise a Chinese work journal from GitHub activity or supplied diary entries. Account for every independently valuable work item, group related work by project, and lead each theme with the situation and why it mattered. Tailor the detail to bugs, features, reviews, decisions, or delivery, with reusable lessons when supported. Use for daily or multi-day GitHub summaries and revisions of existing work diaries.
 ---
 
 # GitHub Daily Work Journal
 
-Create a compact, readable work diary from GitHub activity evidence. Preserve the distinction between facts, reasonable inference, and missing context.
+Create a readable Chinese work diary from GitHub activity evidence. Preserve the distinction between facts, reasonable inference, and missing context. Keep the full set of meaningful work within the requested scope and make each account concise.
+
+## Choose the input
+
+- For a new journal based on GitHub activity, collect and inspect evidence as described below.
+- When the user explicitly asks to revise or compare supplied diary entries, use those entries as the scope and retain the activity and delivery state for the original date. Consult their linked evidence when needed to clarify the scene, a causal claim, attribution, or verification. Skip a fresh activity sweep unless requested, and surface consequential conflicts or gaps in the source.
 
 ## Collect evidence
 
@@ -40,7 +45,7 @@ Create a compact, readable work diary from GitHub activity evidence. Preserve th
 
 Inspect the actual implementation before writing every substantive PR, commit, review, or merge theme. Do not summarize a theme from PR descriptions, commit messages, or discussion alone.
 
-1. Use the collector output to identify relevant repositories, PR numbers, commit SHAs, changed paths, and URLs.
+1. Use collected events or the supplied journal's source links to identify repositories, PR numbers, commit SHAs, changed paths, and URLs.
 2. For each relevant PR, fetch metadata and inspect its diff:
 
    ```text
@@ -67,91 +72,66 @@ Inspect the actual implementation before writing every substantive PR, commit, r
 8. When the user's activity is a review or merge of code authored by someone else, inspect the reviewed code and attribute the outcome accurately. Do not imply the user authored the implementation.
 9. If permissions, truncation, deleted refs, or unavailable source prevent code inspection, state that limitation in the diary instead of filling the gap from discussion alone. In particular, if `warnings` says a push range could only recover its head commit, do not claim the full delayed push was inspected.
 
-## Understand project context and value
+## Account for the work
 
-Before writing the first substantive theme for a repository, inspect enough project context to place the change in the system rather than treating the diff as an isolated task.
+Make a brief internal inventory of the day's independently valuable work before choosing the narrative. Include work that changed behavior, made a decision, identified or verified a material risk, closed a meaningful evidence gap, or moved delivery forward. Give reviews, investigations, and issue triage credit for their own outcomes. For revisions, use the source diary itself as the inventory and keep the requested scope.
 
-1. Read the repository description and README, plus the highest-signal linked Issue, milestone, roadmap, architecture document, or nearby module documentation when available. Prefer evidence directly connected to the changed area; do not read the entire repository.
-2. Identify the project's stated purpose, the system layer affected by the work, the constraint or bottleneck it removes, and the capability it protects or unlocks. Distinguish an evidenced project goal from an inference based on code structure.
-3. Build a concise causal chain for each theme: `change → capability → project effect → plausible next unlock`. Use this chain to write value, not generic claims such as “提高了可维护性”.
-4. Classify the work internally by its main project role: foundation, end-to-end closure, guardrail, multiplier, delivery milestone, or technical-debt reduction. Express the role naturally in Chinese rather than printing the classification label mechanically.
-5. Apply a counterfactual test: explain what risk, manual step, architectural gap, delivery block, or user limitation would remain without the change. Omit the counterfactual when evidence cannot support it.
-6. Treat merge as a state transition. Moving into the default branch can establish a shared project baseline, but it does not prove deployment, release, adoption, or production impact. Claim those only with corresponding evidence.
+- Treat repeated events for the same outcome as one theme. Fold routine pushes, acknowledgments, mechanical fixes, and status bookkeeping into that theme when relevant.
+- Related work can share a theme when it advances the same outcome. Give each independent decision, fix, validation result, or milestone enough space to be found later, even when it belongs to the same feature or PR. A new reader should be able to tell what happened and why each retained item mattered.
+- Check the draft against the inventory and account for every independently valuable item within scope. Keep smaller meaningful items to a sentence or two when space is tight. Reduce repeated background, low-value mechanics, and optional lessons to control length while preserving coverage.
 
-## Write the diary text
+## Establish the situation
 
-Group related commits, issues, PRs, reviews, and comments into work themes. Prefer shared repository, issue/PR number, feature or fix intent, and conversation context as grouping signals. Collapse mechanical pushes, PR open/merge pairs, follow-up commits, formatting, and typo fixes into the related theme.
+For each substantive theme, find the smallest amount of background that lets a reader understand why the work happened. Prefer the linked Issue, decision record, review reproduction, previous behavior, or test scenario. Read the project README or nearby docs when the workflow or actors are unclear.
 
-Then assign every theme to exactly one project and print the projects as headings. A day's work usually spans several projects, and a diary that jumps between them is unreadable, so project grouping decides the order of the whole entry.
+- Identify who or what was doing what, the expected behavior or goal, and what got in the way. Start from an observed symptom, a documented requirement, or a concrete risk. A reader should be able to follow the opening without knowing file names, API endpoints, or internal shorthand.
+- Give linked requirements and discussion weight for intent, and code and tests weight for behavior. If the motivation is missing, start from the old behavior the evidence supports and state any material uncertainty. Do not infer an incident, user request, or production impact merely from a diff.
 
-1. Derive the project from the product or system the work serves, not only from the repository name. Several repositories that belong to one product — a desktop app and its CLI, a service and its SDK, a plugin and the host that loads it — form a single project group when the evidence shows they are parts of the same system. Conversely, unrelated work in one monorepo may still be one project group; split it only when the parts have genuinely separate goals.
-2. Give each group a short, stable, human-readable name, such as the product name, or `个人 <名称> 项目` for personal work. Reuse the same name on later dates so entries stay comparable over time.
-3. Print all themes of one group consecutively under a single `## <项目名>` heading. Never interleave projects: if themes `c1` and `c2` belong to project 1 and `c3` belongs to project 2, write `c1, c2, c3` under two headings, never `c1, c3, c2`.
-4. Keep related groups adjacent. When one project contains another — a submodule, plugin, fork, extracted library, or a component whose delivery target is the other project — print the container as `## <项目名>`, keep the container's own themes directly under it, and place the contained project below them as `### <子项目名>`. Use `###` only for this real containment or membership relation, never to sub-divide a single project by feature, day, or activity type.
-5. Order groups by the weight of the day's work: the project with the most substantive outcomes first, then the rest, subject to keeping related groups adjacent.
-6. Use a project heading even when the date has only one project. Omit headings only in a no-activity entry.
+## Write the diary
 
-Write only Chinese text that the user can paste into a personal diary:
+Start each date with `YYYY.MM.DD`, then use plain `## 项目名` headings. Keep each project's themes together. Reuse stable project names across dates. Use a project heading even for a single project. The no-activity entry is the exception.
 
-- Follow this format exactly:
+Group by the product or concrete delivery goal rather than the repository name. Merge project headings when the evidence shows the work serves the same product or is part of one concrete delivery effort. Keep each area's meaningful outcomes visible under the shared heading. Keep distinct but related projects adjacent. Use `### 子项目名` only for a genuine sub-project whose own name helps the reader find the work. A broad topic, shared technology, or shared repository alone is insufficient evidence to combine otherwise independent projects.
 
-  ```markdown
-  YYYY.MM.DD
+Under each project, give linked issues, implementation, review fixes, and documentation one opening when they advance the same outcome and share the same setting. Use separate themes for independent outcomes or risks that need their own explanation.
 
-  ## 项目名
+Write the diary in Chinese. For each theme, use a short `> …` title and a compact paragraph in the user's voice. Lead with the situation and why it mattered, then describe what I did and the observed outcome or open point. Use a second paragraph when a consequential tradeoff or verification needs room. Put project value next to the behavior it explains. A delivery-only update can be one sentence that names the capability and says what changed that day. Claim release, deployment, or adoption only with evidence.
 
-  > 总结做了什么的简短标题
+Choose the emphasis by the work actually done. The types below guide the narrative; they are not output labels. Combine the relevant prompts for mixed work.
 
-  - 做了什么：……
-  - 问题与解决：……
-  - 项目中的位置与价值：……
-  - 收获和下一步：……
+| Work | Start with | Then cover |
+| --- | --- | --- |
+| Bug fix | Trigger, expected behavior, visible failure | The causal detail that explains the fix, the corrected behavior, and the verification or remaining blocker |
+| Requirement or feature | Who needed what in an existing workflow, and why | The new capability, a tradeoff that changed the result, and its delivery or validation status |
+| Review | The behavior or risk the change put in question | What I checked, the evidence that drove my feedback, and what changed or stayed open. Credit the author for their implementation |
+| Investigation or design | The decision to make and the uncertainty blocking it | The observation or constraint that moved the decision, the resulting choice or open question, and what evidence could change it |
+| Test or evidence work | The behavior at risk and the gap in existing proof | The case added or the evidence corrected, and why it would catch the wrong behavior. Say which layer or scenario remains unverified when it matters |
+| Delivery or routine work | The capability or workflow involved | Today's state change or material exception, with earlier implementation summarized only as needed |
 
-  > 同一项目下另一个主题的标题
+### Choose details and lessons
 
-  - 做了什么：……
-  - 问题与解决：……
-  - 项目中的位置与价值：……
-  - 收获和下一步：……
+- Keep a technical detail when it explains a failure or tradeoff, identifies an important boundary, or makes a verification method reusable. For a complex system, retain the mechanism, ordering, or component responsibilities that make the decision intelligible. Pair essential technical terms with their observable effects. Leave routine paths, class names, review-round counts, full test totals, and status mechanics in the linked sources unless they affect the conclusion.
+- Add a short `**可复用经验**` paragraph only when the evidence supports a concrete judgment, technique, or way to test that can transfer. Name the condition and the action or signal to look for. For example, “测事务回滚时，确认目标写入已执行，再让事务失败并检查是否留下记录。” If a detail only explains one local feature, keep it in the outcome or leave it with the source. Avoid generic advice, repeating the fix, or attributing undocumented learning to the user.
+- Include a next step when a real decision, verification, or blocker is documented and matters to the work. It can sit at the end of the paragraph. Skip empty lesson and next-step fields.
+- Before returning, check that the first sentence makes the motivation clear, each retained detail earns its space, every independently valuable item in the inventory is still identifiable after grouping, and the verbs match who acted and what was verified. Distinguish proposed, implemented, merged, and deployed when those states affect the account.
 
-  ## 另一个项目名
+Example structure:
 
-  > 总结做了什么的简短标题
+```markdown
+YYYY.MM.DD
 
-  - 做了什么：……
-  - 问题与解决：……
-  - 项目中的位置与价值：……
-  - 收获和下一步：……
-  ```
+## 项目名
 
-- Do not add a document-level title, overview, summary table, activity index, bold label, or bullet category beyond the four required below. The only headings are the `##` project headings and the `###` sub-project headings described above.
-- Keep every heading plain text: a project or sub-project name only, with no link, PR number, commit count, or event tally. Link the repository and other GitHub objects inside the bullets instead.
-- Write the date as four-digit year, two-digit month, and two-digit day separated by periods, such as `2026.07.22`.
-- For multiple work themes on the same date, print the date once, then repeat the blockquote title and four bullets for each theme, with every theme under the heading of the project it belongs to.
-- For multiple dates, start each date group with its own `YYYY.MM.DD` line and repeat the project headings that date needs. Do not carry a project heading across a date boundary.
-- Make each `> …` title a concise outcome summary. Do not use a repository name or generic phrase such as “开发工作” as the title when a more specific result is known, and do not repeat the project name in the title because the heading above it already carries that.
-- Under every title, always provide exactly these four bullets:
-  - `- 做了什么：` Describe the outcome and important implementation, testing, Issue/PR, review, discussion, documentation, or cleanup work.
-  - `- 问题与解决：` Describe the main concrete bug, edge case, constraint, tradeoff, or review finding, its cause when supported by evidence, and how it was addressed. Connect the problem to the specific fix or workaround and explain why that approach addresses it; include the observed result or verification when available. Distinguish a verified fix, an implemented but unverified change, a temporary workaround, and an unresolved problem. For unresolved problems, state the attempted approach and remaining blocker when documented. If a problem is recorded but no solution is evidenced, write `现有记录未说明解决方案`; if no concrete problem is evidenced, write `现有 GitHub 记录没有说明明确的问题或坑`. Do not invent causes, remedies, or successful verification.
-  - `- 项目中的位置与价值：` Place the work in the project's architecture or delivery stage, then state the bottleneck, risk, or missing capability it removes and what it enables. Use the causal chain and counterfactual from project-context inspection. If project context is insufficient, state the narrow value proven by code and identify the missing context instead of guessing strategy or business impact.
-  - `- 收获和下一步：` State a concrete technical or workflow lesson and the next unresolved step supported by evidence. Distinguish a documented next step from a reasonable inference. If no next step is visible, say so rather than inventing a roadmap.
-- Use natural first-person language. A bullet may contain several connected sentences.
-- Treat Issue filing, triage, closing, and investigation, PR creation and merging, code review, review feedback, and substantive comments or replies as first-class work. Closing or reopening an issue someone else filed is the user's work on that issue, not evidence that the user reported it.
-- When a PR authored on an earlier date is merged today, describe today's outcome as entering the shared branch or completing a delivery gate. Do not repeat the full implementation summary, and do not equate merge with release.
-- Prefer outcomes over event counts. Avoid repeatedly listing hashes, push events, or repository names.
-- Ground implementation summaries in the inspected code, tests, and documentation. Use discussion evidence for intent and tradeoffs rather than as a substitute for reading code.
+> 修复一个可见问题
 
-## Write at a memory-cue level
+我在……时遇到……。我通过……修复，并用……验证了结果。 [修复记录](https://github.com/owner/repository/pull/123)
 
-- Optimize each theme to help the user later remember what they built, what made it difficult, where it sits in the project, why it mattered, and what remained next.
-- Use a medium level of detail. Anchor the theme with the observable outcome and one or two memorable technical ideas, failure modes, or design choices, then explain their significance.
-- In `做了什么`, translate code into product or architectural behavior: what capability changed, the key mechanism that made it work, and the resulting outcome. Do not enumerate files, functions, commits, or patches.
-- In `问题与解决`, connect the main non-obvious difficulty to its cause, the approach taken, and the result or remaining blocker, using only supported evidence. Keep this a few connected sentences, not a fixed set of subheadings. Prefer one meaningful problem-and-solution pair over a catalog of minor fixes; leave general implementation detail in `做了什么` and durable lessons or future work in `收获和下一步`.
-- In `项目中的位置与价值`, move one abstraction level above the diff. Explain whether the work establishes a foundation, closes a workflow, adds a guardrail, multiplies future delivery speed, crosses a delivery milestone, or reduces debt, and connect that role to a concrete project effect.
-- In `收获和下一步`, state the durable technical or workflow lesson, then identify the next verification, integration, release, monitoring, or design step when evidence supports one. Avoid generic lessons or speculative roadmaps.
-- Mention class, function, protocol, field, or error names only when they are useful retrieval cues or essential to the design decision. Omit line-by-line mechanics, exhaustive test cases, file lists, raw statistics, and incidental refactors.
-- Combine closely related fixes and follow-up commits into one coherent outcome. Split themes only when the work had distinct goals or distinct lessons.
-- Do not write “我检查了代码” merely because this skill inspected it. Code inspection is the evidence method, not an accomplishment, unless the user's actual work was code review.
+**可复用经验**　当……时，先……，再用……确认。
+
+> 交付进展
+
+此前提出的……今天合入主干。 [交付记录](https://github.com/owner/repository/pull/124)
+```
 
 ## Link every external reference
 
@@ -160,48 +140,8 @@ Write only Chinese text that the user can paste into a personal diary:
 - Attach the link to natural text. Never print a raw URL in the diary body and never leave a PR number or other external object as unlinked plain text.
 - Use URLs returned by the collector, `gh`, or the GitHub API as the source of truth. Do not guess an object URL from an ambiguous name or number.
 - Keep the prose readable by mentioning an object once per work-theme block when possible. If the same object must be mentioned again in another block or date, link it again.
-- Never link a `##` or `###` project heading. A heading carries only the project name; link the repository at its first mention inside that project's bullets when the repository is worth naming.
+- Never link a `##` or `###` project heading. A heading carries only the project name; link the repository at its first mention inside that project's paragraphs when the repository is worth naming.
 - If a referenced external object has no verifiable URL, either omit the reference when it is nonessential or explicitly state that its link could not be verified without inventing one.
-
-Example, with two themes of one project kept together, a contained sub-project nested under its host, and an unrelated personal project last:
-
-```markdown
-2026.07.22
-
-## Example Desktop
-
-> 完善长会话锚点导航
-
-- 做了什么：我完成了……，通过……机制解决了……，并由 [PR #123](https://github.com/owner/repository/pull/123) 将改动合入……
-- 问题与解决：锚点预览曾因……出现……；我将……改为……，让……；通过……确认……。Review 另指出的……仍待……验证。
-- 项目中的位置与价值：这项工作位于……层，补上了……缺口；如果没有它，……仍会限制……，而现在可以进一步支持……。
-- 收获和下一步：这次修改说明复杂导航不能只验证跳转主流程，还需要覆盖……；下一步需要通过……确认它已经形成完整闭环。
-
-> 修复会话列表的滚动恢复
-
-- 做了什么：……
-- 问题与解决：……
-- 项目中的位置与价值：……
-- 收获和下一步：……
-
-### Example Desktop 插件市场
-
-> 下载插件时显示真实进度
-
-- 做了什么：……
-- 问题与解决：……
-- 项目中的位置与价值：……
-- 收获和下一步：……
-
-## 个人 example-tool 项目
-
-> 修正依赖版本误判
-
-- 做了什么：……
-- 问题与解决：……
-- 项目中的位置与价值：……
-- 收获和下一步：……
-```
 
 ## Evidence rules
 
