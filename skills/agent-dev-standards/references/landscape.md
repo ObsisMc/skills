@@ -21,9 +21,10 @@ Every paragraph in an agent-facing document belongs to exactly one tier. Adapted
 | Root `AGENTS.md` | Standing orders an agent needs in context every session: commands, layout, Definition of Done, boundaries, pointers. 1–3 lines per rule, each linking its home | Stories, worked examples, procedures, anything restated from a linked home, generic advice |
 | Subdirectory `AGENTS.md` | Orders specific to that subtree | Repo-wide rules the root already carries |
 | Module `README.md` | The module's contract: purpose, public surface, invariants, allowed dependencies, how to test, known limitations | Restating code or docstrings; other modules' concerns |
-| `docs/architecture.md` | The map: modules, ownership, dependency direction, extension points | Per-module detail (→ README), decision rationale (→ decisions), status annotations |
+| `docs/architecture.md` | The map: modules, ownership, dependency direction, extension points | Per-module detail (→ README), decision rationale (→ decisions), status annotations (→ roadmap or issues) |
 | `docs/engineering-standards.md`, `docs/testing.md` | Practice references read on demand | Project-specific commands (→ root) |
-| `docs/decisions/` | Why a choice was made and what it beat, the design and rollout while proposed, the system's promises once implemented; drivers, invariants and options frozen once accepted | The system-wide current picture (→ architecture *Current decisions*), progress (→ issues/PRs), test paths, measurements |
+| `docs/decisions/` | Why a choice was made and what it beat, the design and rollout while proposed, the system's promises once implemented; drivers, invariants and options frozen once accepted | The system-wide current picture (→ architecture *Current decisions*), progress (→ roadmap or issues), test paths, measurements |
+| `docs/roadmap.md` (optional) | Where each deliverable stands: one state per row from a fixed list, its date, its record | Design (→ decisions), history and narrative (→ PRs), summary prose |
 | `docs/postmortem/` | Why an escaped bug got past every net; the only tier where narrative belongs | Design decisions |
 | Skills (`.agents/skills/`) | Reusable multi-step workflows | Product contracts (→ docs or code) |
 | Git history / PR bodies | What changed and when | — (never copy it into standing docs) |

@@ -10,7 +10,7 @@ Run this against any agent-facing document — the root `AGENTS.md` first, then 
 4. **Procedures.** Any multi-step "how to add an X" or "how to release". Move to `docs/cookbook/` or a skill; leave a pointer.
 5. **Duplicated rules.** Search a distinctive phrase across the repo's docs. Keep one home, link the rest.
 6. **History.** "We used to…", "since the migration…", "as of v2…". Git and PRs own history. Delete or move the durable rationale to `docs/decisions/`.
-7. **Status annotations.** "implemented!", "TODO: future", "(WIP)". Status rots; the code and manifests carry it.
+7. **Status annotations.** "implemented!", "TODO: future", "(WIP)". Status rots; the code and manifests carry it, and a roadmap if the repo has one.
 8. **Emphasis inflation.** Bold, CAPS, "CRITICAL", "ALWAYS/NEVER" on every line means nothing stands out. Reserve emphasis for the clause that changes behavior.
 9. **Unexecutable commands.** A command without its flags, or one nobody has run recently. Run it; fix or delete.
 10. **Missing pointer.** A rule with no link to its explanation invites re-litigation. Add the link or write the home.
@@ -23,16 +23,17 @@ Run this against any agent-facing document — the root `AGENTS.md` first, then 
 14. **Reasoning transcripts.** "We first considered… then realised…". Keep the resulting contract or move the rationale to `docs/decisions/`.
 15. **Spec-speak in shipped docs.** "should", "will", "plan to" describing code that already exists. Rewrite in present tense.
 16. **Metaphor where a noun exists.** "boundary", "surface", "shape", "layer" when the exact thing has a name: `HTTP handler`, `response fields`, `ESM exports`, `process boundary`. Name it.
-17. **Unpaired translation.** A `README.md` whose `README.<lang>.md` has different sections or an older date. Fix or flag.
+17. **Status prose in a roadmap.** A summary sentence above the status table, a *State* cell carrying more than its value, a *Note* that reads as a changelog, status words in a stage description. Move the history to the PR or record; keep the value and the date.
+18. **Unpaired translation.** A `README.md` whose `README.<lang>.md` has different sections or an older date. Fix or flag.
 
 ## In code comments (when reviewing a diff)
 
-18. **Narration.** `// loop over items`, `// return result`, `// initialize`. Delete.
-19. **Restatement of the signature.** A docstring that says `Gets the user by id` above `get_user(id)`. Delete or state what is not in the signature: failure modes, ownership, timing.
-20. **Imagined-state defenses.** `try/except` or null checks that guard states the type system or the caller contract already excludes. Delete unless a real producer can emit that state — then name the producer.
-21. **Type laundering.** `as any`, `as unknown as T`, `# type: ignore` without a reason. Fix the type or explain the exception in place.
-22. **Compatibility without a contract.** Aliases, fallbacks, retries, shims with no named consumer and no removal plan. Delete or record the consumer.
-23. **Single-use helpers.** A function called once whose name adds no domain meaning. Inline.
+19. **Narration.** `// loop over items`, `// return result`, `// initialize`. Delete.
+20. **Restatement of the signature.** A docstring that says `Gets the user by id` above `get_user(id)`. Delete or state what is not in the signature: failure modes, ownership, timing.
+21. **Imagined-state defenses.** `try/except` or null checks that guard states the type system or the caller contract already excludes. Delete unless a real producer can emit that state — then name the producer.
+22. **Type laundering.** `as any`, `as unknown as T`, `# type: ignore` without a reason. Fix the type or explain the exception in place.
+23. **Compatibility without a contract.** Aliases, fallbacks, retries, shims with no named consumer and no removal plan. Delete or record the consumer.
+24. **Single-use helpers.** A function called once whose name adds no domain meaning. Inline.
 
 ## How to report
 

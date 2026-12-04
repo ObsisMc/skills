@@ -187,7 +187,8 @@ A test or verify script that verifies invariant *n* of a record carries `[decisi
 | Module interfaces, invariants, accepted limitations | Module READMEs |
 | Measurements and test evidence | <<evidence location>> |
 | Whether a product requirement is met | <<acceptance list, if the repo has one>> |
-| Progress, discussion, why one change was made | Issues, PR descriptions, commit messages |
+| Where an item stands | <<`docs/roadmap.md` if the repo has a progress record, else issues>> |
+| Discussion, why one change was made | Issues, PR descriptions, commit messages |
 | An escaped bug | [../postmortem/](../postmortem/README.md) |
 
 ## Linking

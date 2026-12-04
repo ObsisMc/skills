@@ -31,6 +31,7 @@ Short. The *Evidence* section is the point: it makes "what did you actually run"
 
 - [ ] Module README(s) updated: <!-- paths --> — or `docs-not-needed` because:
 <<- [ ] `README.<<lang>>.md` pair(s) updated>>
+<<- [ ] `docs/roadmap.md` row(s) and date updated — or `roadmap-not-needed` because:>>
 
 ## Decision
 
