@@ -13,7 +13,7 @@ This skill deliberately ships **no scripts, no language catalogue, and no CI tem
 Three ideas drive every decision below. Read `references/landscape.md` if you want the evidence behind them.
 
 1. **The root file is always in context, so it must be lean and project-specific.** Generic advice the model already knows measurably *hurts* agent performance and raises cost. Every line in the root `AGENTS.md` has to pass the test: *would removing it make an agent do something wrong in this repo?*
-2. **One home per fact.** Each rule lives in exactly one place; everything else links there. The root file carries standing orders (1–3 lines each, with a link); long explanations live in `docs/`; module-specific facts live in the module's README.
+2. **One home per fact.** Each rule lives in exactly one place; everything else links there. A list that a configuration file or a check already holds (test projects, check groups, import rules, commit types) is linked, never copied into prose: the copy goes stale the first time the config changes, and no gate notices. The root file carries standing orders (1–3 lines each, with a link); long explanations live in `docs/`; module-specific facts live in the module's README.
 3. **A rule is only as strong as what fires it.** "Always update the docs" written in prose is followed most of the time. The rest is why every process rule you generate is paired with a check in the checks directory that runs locally and in CI.
 
 ## Output language

@@ -27,8 +27,8 @@ Tone: imperative, concrete, no adjectives. Explain a rule's reason only when a o
 <<format-check>>            # fix with: <<format-fix>>
 <<lint>>
 <<typecheck>>               # delete the line if the compiler owns it
-<<test-subset>>             # one module; full suite is CI's job
-<<check-docs>>              # module READMEs, links, doc pairs, decisions, budget, roadmap
+<<test-subset>>             # one module; names in <<runner config>>; full suite is CI's job
+<<check-docs>>              # documentation gates; groups in <<check entry point>>
 <<check-all>>               # everything CI runs, locally
 ```
 
@@ -90,7 +90,7 @@ A task is complete when every line below is true. Check them before reporting; r
 ## Notes for the generator
 
 - **Layout table**: only directories an agent will edit or must not edit. Not every folder.
-- **Commands**: every one executed by you in Step 4. Keep the fix command next to the check command so the agent never has to guess.
+- **Commands**: every one executed by you in Step 4. Keep the fix command next to the check command so the agent never has to guess. A comment says what the command is for and where its options are defined; it never lists the projects, groups or scripts that the config already lists.
 - **DoD "While changing"** may carry up to three repo-specific one-liners drawn from the survey (e.g. "all DB access goes through `repo/`; `verify-dependency-direction`"). More than three means they belong in `docs/engineering-standards.md`.
 - **Boundaries**: fill from the survey (generated dirs, migrations, protected paths). "Never commit secrets" stays in every project — it is the single most effective line in the GitHub corpus.
 - **Do not add**: a tech-stack section (the manifest carries it), a repository overview paragraph, style rules a formatter enforces, anything the model already knows.

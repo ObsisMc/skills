@@ -55,12 +55,12 @@ The `commit-msg` hook rejects a non-conforming subject; CI's `commit-convention`
 ## Running the checks locally
 
 ```sh
-<<task-runner>> check docs      # module READMEs, links, doc pairs, decisions, AGENTS.md budget
+<<task-runner>> check docs      # documentation gates
 <<task-runner>> check commits   # commit subjects on this branch vs <<main>>
 <<task-runner>> check all       # everything CI runs
 ```
 
-CI runs the same entry points. A green local `check all` predicts a green CI, except for the platform matrix and anything listed as CI-only in `<<CI definition path>>`.
+Which scripts each group runs is defined in `<<check entry point>>`. CI runs the same entry points. A green local `check all` predicts a green CI, except for the platform matrix and anything listed as CI-only in `<<CI definition path>>`.
 
 ## Documentation
 
