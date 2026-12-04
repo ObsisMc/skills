@@ -36,7 +36,7 @@ Coverage gate: `<<coverage command>>` fails under **<<N>>%** on <<changed files 
 
 ## Tagging decision invariants
 
-A test or verify script that verifies numbered invariant *n* of a decision record carries `[decision:<slug>#<n>]` in its title, e.g. `it('[decision:single-writer-store#1] rejects a second writer', …)`. The decisions index counts these tags as implementation progress; `verify-decision-tags` rejects tags that name no record or invariant. Keep the tag when renaming or moving the test. <<Prototype or spike directories>> are not counted.
+A test or verify script that verifies numbered invariant *n* of a decision record carries `[decision:<slug>#<n>]` in its title, in whatever tier it runs, e.g. a test named `[decision:single-writer-store#1] rejects a second writer`. The decisions index counts these tags as implementation progress; `verify-decision-tags` rejects tags that name no record or invariant. Keep the tag when renaming or moving the test. <<Prototype or spike directories>> are not counted.
 
 ## Mocks
 

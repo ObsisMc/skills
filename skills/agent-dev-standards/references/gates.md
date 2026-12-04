@@ -59,17 +59,18 @@ Implement each of these. Add more only when the survey shows a repo-specific inv
 
 ### `verify-decision-index`
 
-**Invariant**: the index between the markers in `docs/decisions/README.md` equals what the generator produces from the records and the invariant tags — status, scope and implementation progress cannot be hand-edited or go stale.
+**Invariant**: the index between the markers in `docs/decisions/README.md` equals what the generator produces from the records and the invariant tags, found in the same files `verify-decision-tags` scans — status, scope and implementation progress cannot be hand-edited or go stale.
 **Config**: the README path and its markers; the generator command (`<<task-runner>> decision:index`), which lives beside the verify scripts and shares their parser.
 **Failure output**: `docs/decisions/README.md: index is out of date` plus the generator command.
-**Prove it**: add a record without regenerating; add an invariant tag to a test without regenerating.
+**Prove it**: add a record without regenerating; add an invariant tag to a test without regenerating, once in each tier `docs/testing.md` lists, and confirm the regenerated count changes each time.
 
 ### `verify-decision-tags`
 
-**Invariant**: every `[decision:<slug>#<n>]` tag in a test file or verify script names an existing dated record and one of its numbered invariants. Prototype and spike directories are not scanned, and tags there do not count toward implementation.
-**Config**: the tag pattern; the scanned file globs; the excluded directories.
+**Invariant**: every `[decision:<slug>#<n>]` tag in a scanned file names an existing dated record and one of its numbered invariants.
+**Scanned files**: every file the VCS tracks, except the excluded directories. The scanner knows only the tag pattern — no languages, extensions, test frameworks or include globs — so a test in any language and any tier counts, and a new tier or suite needs no configuration. Excluded: the decisions directory and other prose docs (they quote the pattern), and prototype and spike directories (a spike shows a decision is feasible, not that the product implements it). Include lists are not used because they fail silently: a tier left off the list makes its tested invariants look untested, and nothing reports it.
+**Config**: the tag pattern; the excluded directories.
 **Failure output**: `<file>:<line>: [decision:<slug>#<n>] — <record> has no invariant <n>` (or names no record).
-**Prove it**: tag a test with an invariant number the record does not have, and with an unknown slug.
+**Prove it**: tag a test with an invariant number the record does not have, and with an unknown slug — once in each tier `docs/testing.md` lists, so every tier is shown to be scanned.
 
 ### `verify-decision-immutable <range>`
 
