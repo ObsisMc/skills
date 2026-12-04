@@ -176,7 +176,7 @@ Both sides of a supersession are written; `verify-decision-format` checks that t
 
 ## Implementation status
 
-A test or verify script that verifies invariant *n* of a record carries `[decision:<slug>#<n>]` in its title. The index counts covered invariants per record. Records never link to tests, so renaming or moving a test changes nothing here; deleting the last test for an invariant lowers the count in that PR's generated index, where review sees it. `verify-decision-tags` rejects tags that name no record or no invariant. Tests under <<prototype or spike directories>> do not count: a spike shows a decision is feasible, not that the product implements it.
+A test, in any tier and any language, or a verify script that verifies invariant *n* of a record carries `[decision:<slug>#<n>]` in its title. The generator finds tags in every tracked file outside <<the excluded directories>>, so adding a test tier needs no configuration. The index counts covered invariants per record. Records never link to tests, so renaming or moving a test changes nothing here; deleting the last test for an invariant lowers the count in that PR's generated index, where review sees it. `verify-decision-tags` rejects tags that name no record or no invariant. Tests under <<prototype or spike directories>> do not count: a spike shows a decision is feasible, not that the product implements it.
 
 ## Where other things live
 
