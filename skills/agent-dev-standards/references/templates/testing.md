@@ -87,7 +87,7 @@ Run the subset matching your change before committing. The full matrix is CI's j
 
 ## Notes for the generator
 
-- *Location* is the test runner's own include pattern or test directory, copied exactly, with the config file named (e.g. `apps/web/src/**/*.test.tsx`, from `vitest.config.ts`). Every suite the runners define gets a row or a line, including ones CI does not run.
+- *Location* is the test runner's own include pattern or test directory, copied exactly as its configuration states it, with that configuration file named. Every suite the runners define gets a row or a line, including ones CI does not run.
 - Fill the tier table from what actually exists. Do not invent an e2e tier the repo does not have; write "None yet — see decision <<…>> or Known limitations" and let the user decide.
 - Coverage threshold and scope come from the interview.
 - The sections *What must / must not have a test*, *Mocks*, *Verify the world*, *Real entry path*, *Flaky* are the ones that change agent behavior; keep them even in a small repo. Trim the rest to fit.
