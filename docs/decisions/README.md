@@ -17,6 +17,7 @@ This repository has no CI and no `verify-decision-*` scripts, so the rules below
 | [decision-records-in-lifecycle-folders](./agent-dev-standards/2026-09-19-decision-records-in-lifecycle-folders.md) | Decision records live in lifecycle folders and are kept current with the code | superseded | — |
 | [frozen-thin-decision-records](./agent-dev-standards/2026-10-25-frozen-thin-decision-records.md) | Decision records are flat, dated, frozen once accepted, and their progress is derived from test tags | superseded | — |
 | [decision-records-as-design-documents](./agent-dev-standards/2026-10-25-decision-records-as-design-documents.md) | A decision record is the design document, with a frozen core and a proposed → accepted → implemented lifecycle | implemented | — |
+| [roadmap-as-checked-status-table](./agent-dev-standards/2026-12-04-roadmap-as-checked-status-table.md) | A progress record is a status table whose states a check reads and compares with the decision records | accepted | — |
 
 ### repository
 

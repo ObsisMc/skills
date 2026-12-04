@@ -28,7 +28,7 @@ Tone: imperative, concrete, no adjectives. Explain a rule's reason only when a o
 <<lint>>
 <<typecheck>>               # delete the line if the compiler owns it
 <<test-subset>>             # one module; full suite is CI's job
-<<check-docs>>              # module READMEs, links, doc pairs, decisions, budget
+<<check-docs>>              # module READMEs, links, doc pairs, decisions, budget, roadmap
 <<check-all>>               # everything CI runs, locally
 ```
 
@@ -56,6 +56,7 @@ A task is complete when every line below is true. Check them before reporting; r
 - A choice another agent might re-litigate (A over B, deliberately not doing X, adding or removing an abstraction) ⇒ a record in [docs/decisions/](docs/decisions/README.md). `verify-decision-format` checks the form.
 - Changing an existing decision or breaking its invariants ⇒ a new record that supersedes it, plus its row in [architecture.md](docs/architecture.md#current-decisions); never edit an accepted record's drivers, invariants or options — `verify-decision-immutable`.
 - Implementation of a record complete ⇒ move it to `implemented` in the same PR (drop *Rollout* / *Acceptance criteria*, add *Verification*); keep its facts current when the code later moves.
+- <<If there is a progress record:>> A PR that starts, finishes, releases or accepts an item ⇒ its row's state and date in [docs/roadmap.md](docs/roadmap.md), rewritten, not appended to; record a deploy or an acceptance the same day. `verify-roadmap-format`, `verify-roadmap-current`; bypass only with the `roadmap-not-needed` label and a reason.
 - Meaningful behavior ⇒ a test that fails before and passes after, at the tier [docs/testing.md](docs/testing.md) names. No tests for static values or that mirror the implementation. Coverage gate: <<N>>% on <<changed files / project>>.
 - Format, lint, typecheck, and the relevant test subset ran; the PR's *Evidence* section lists what ran and what did not.
 - Commits: Conventional Commits `type(scope)!?: description` — see [CONTRIBUTING.md](CONTRIBUTING.md#commits). Hook and the required `commit-convention` job enforce it.

@@ -83,6 +83,28 @@ Bypass only through an environment variable set by CI from a PR label (default `
 **Failure output**: `<file>: <section> changed after acceptance — supersede it with a new record, or use <label> with a reason`.
 **Prove it**: on a scratch branch commit an accepted record, then edit an invariant (red), edit a considered option (red), edit *Decision* and the status line (green); commit a rejected record and edit its body (red); delete an accepted record (red).
 
+### `verify-roadmap-format` (only with a progress record)
+
+**Invariant**: `docs/roadmap.md` (`templates/roadmap.md`) says where things stand in values a script can read, and those values agree with the decision records:
+1. *Form*: an `Updated: YYYY-MM-DD` line; a *Current status* table with the template's columns; every *State* cell is exactly one configured state; every *Since* cell is a date no later than *Updated*; every *Note* is at most `MAX_NOTE` characters.
+2. *Agrees with decisions*: a row whose *Record* links a decision record that is `implemented` is not in a state before `built`; a row in `built` or later does not link a `proposed` record; no row links a `rejected`, `deprecated` or `superseded` record (link its successor).
+3. *Same date*: if the repo's root README carries a status line, it carries the roadmap's *Updated* date and nothing more than a pointer to the roadmap.
+**Config**: the roadmap path; the ordered state list and which state means `built`; `MAX_NOTE` (default 120); the decisions directory and its status values (shared with the `verify-decision-*` parser); the README status marker, if any.
+**Failure output**: `docs/roadmap.md:<line>: <item>: <what is wrong>` (e.g. `state "in progress" but implemented-record <slug> is implemented`), plus the fix: update the row, or the record's status.
+**Prove it**: a state outside the list; a 300-character note; a row `in progress` linking an `implemented` record; a README status date one day off.
+
+### `verify-roadmap-current <range>` (only with a progress record)
+
+**Invariant**: the roadmap moves with the work that changes it:
+1. A range with a feature commit (`feat` type) touching module code, or with a decision record whose *Status* line changed, changes `docs/roadmap.md`.
+2. A row whose *State* changed in the range has a new *Since* date, and *Updated* changed with it.
+Bypass part 1 only through an explicit signal (an environment variable CI sets from a PR label, default `roadmap-not-needed`), and print that it was used. Part 2 has no bypass.
+**Config**: the roadmap path; the feature commit types; the module registry (shared with `verify-doc-pairs`); bypass variable name.
+**Failure output**: `docs/roadmap.md: unchanged although this range adds <commit subjects | status changes of <records>>` — update the row, or set <bypass> with a reason; `docs/roadmap.md: <item>: state changed but Since did not`.
+**Prove it**: a `feat` commit in a module without a roadmap change; a record moved to `implemented` without a roadmap change; a state edited without its date. On a branch that is behind the base, compare against a trial merge, because a symmetric range also contains the base's own commits.
+
+What no script can see: a deploy, a release and a person's acceptance happen outside the repository. The DoD line and the deploy runbook's last step (`templates/roadmap.md`, notes) cover them; say so in the report.
+
 ### `verify-commit-convention <range> | --title <text> | --file <path>`
 
 **Invariant**: every commit message in the range (and a PR title, and a commit message file for the hook) conforms to the [Conventional Commits 1.0.0 specification](https://www.conventionalcommits.org/en/v1.0.0/#summary): subject `type(scope)!?: description` with `type` from the allowed set, a non-empty description, at most the configured subject length; a `!` or a `BREAKING CHANGE:` footer marks a breaking change (either is valid per the spec; when the footer is present the description must be non-empty too); footers follow the `token: value` / `token #value` form. House rules on top of the spec (imperative mood, lowercase description, no trailing period) are configurable and reported separately from spec violations. Read the spec when implementing; do not reconstruct it from memory.
@@ -96,8 +118,8 @@ One command, on the repo's task runner, that local developers and CI call — ne
 
 ```
 check <any group>       always runs verify-hooks-installed first; refuses if hooks are missing
-check docs              module READMEs, links, decision format / index / tags, AGENTS.md budget
-check pairs [range]     docs moved with code + translated pairs + frozen decision sections unchanged
+check docs              module READMEs, links, decision format / index / tags, AGENTS.md budget, roadmap format
+check pairs [range]     docs moved with code + translated pairs + frozen decision sections unchanged + roadmap moved with work
 check commits [range]   commit subjects
 check stack             format check, lint, typecheck, test with coverage — the same commands as CI
 check all [range]       everything above
@@ -119,7 +141,7 @@ Implement on whatever CI platform the repo uses (see `stack-research.md` §5). K
 | `typecheck` | the typecheck command — omit the job when the compiler owns it | setup steps |
 | `test` | the test-with-coverage command; fails below the threshold | setup steps; a platform matrix only if the project targets several platforms today |
 | `commit-convention` | `verify-commit-convention` over the PR's commits and its title; over the pushed range on push | full history; the base ref; the PR title |
-| `docs-gates` | a whitespace / conflict-marker diff check; `verify-hooks-installed` (static part); `check docs`; `check pairs` (`verify-doc-pairs`, `verify-decision-immutable`) over the PR range with each bypass label mapped to its bypass variable | full history; the base ref; read access to PR labels |
+| `docs-gates` | a whitespace / conflict-marker diff check; `verify-hooks-installed` (static part); `check docs`; `check pairs` (`verify-doc-pairs`, `verify-decision-immutable`, `verify-roadmap-current` if there is a roadmap) over the PR range with each bypass label mapped to its bypass variable | full history; the base ref; read access to PR labels |
 
 Principles:
 
