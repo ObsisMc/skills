@@ -58,5 +58,6 @@ Merged but not released: <<PRs, or "none">>.
 - **Record** links the decision record that designs the item, if there is one, and the PRs that built it. The gate reads the record's status from this link.
 - **Note** is capped (the gate's `MAX_NOTE`, default 120 characters). A longer explanation belongs in the record or the PR.
 - **Releases** exists only if the project deploys or releases. Make recording the release the last step of the deploy runbook (or release script), so it does not depend on a feature PR.
+- **Waiting on** gathers the *Manual* lines under *Verification → Pending* of `implemented` decision records, plus owed checks of items that have no record. A line leaves both places when the check is done.
 - **Stages** hold scope and exit criteria, never status words; a stage is done when all its rows are.
 - Seed the table from the survey: decision records, open and recently merged PRs, the latest release. Write `TODO(owner)` where a state cannot be told from the repo.
