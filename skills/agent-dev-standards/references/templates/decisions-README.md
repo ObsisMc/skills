@@ -59,7 +59,7 @@ A record that needs sign-off starts in its own PR as `proposed` and becomes `acc
 | --- | --- | --- |
 | proposed | Under review | Freely |
 | accepted | In force; build to it | *Decision drivers*, *Invariants*, *Considered options* are frozen; the other sections may be corrected as implementation proceeds (rollout, how an open question was settled) |
-| implemented | Built and verified | On entering: delete *Rollout* and *Acceptance criteria* and stale speculation, rewrite in the present tense, add *Verification*. Afterwards the facts in *Decision* follow the code. The three frozen sections stay frozen |
+| implemented | Built: merged, and its automated checks pass. Checks only a person can do, and parts waiting on another record, may still be owed — listed under *Verification → Pending* | On entering: delete *Rollout* and *Acceptance criteria* and stale speculation, rewrite in the present tense, add *Verification* (with *Pending* if anything is owed). Afterwards the facts in *Decision* follow the code; a pending line is deleted when it is done. The three frozen sections stay frozen |
 | rejected | Considered and declined | Frozen; kept so the same idea is not re-proposed |
 | deprecated | No longer applies and nothing replaces it | Frozen; add one dated line at the top saying why |
 | superseded | Wholly replaced by another record | Frozen |
@@ -140,9 +140,18 @@ When the record becomes `implemented`, delete *Rollout* and *Acceptance criteria
 ## Verification
 
 Which kind of test or check guarantees each invariant (in words, never file paths).
+
+### Pending
+
+(Only while something is owed.) One line each; delete the line when it is done and record the result where its link points.
+
+- Manual: <what a person checks> — [checklist](<path to the checklist>)
+- Waits for <record slug>: <which part of this decision, e.g. D3's calendar entry>
 ```
 
-Required sections, for every status: *Context and problem*, *Decision drivers*, *Decision* (with at least `### D1`), *Invariants* (numbered 1, 2, 3 …), *Considered options* (a table with a *Strengths* column), *Risks and costs*, *More information* (with a non-empty *Revisit when*). `proposed` and `accepted` also require *Rollout* and *Acceptance criteria* and forbid *Verification*; `implemented` requires *Verification* and forbids *Rollout* and *Acceptance criteria*. *Failure and recovery* and *Open questions* are optional. `verify-decision-format` checks exactly this list.
+A record becomes `implemented` when its code is merged and its automated checks pass. Do not hold it at `accepted` for checks only a person can do, or for a part another record will deliver: an `accepted` record is not kept current with the code, so holding it there lets it drift while the feature is in use. List what is owed under *Pending* instead.
+
+Required sections, for every status: *Context and problem*, *Decision drivers*, *Decision* (with at least `### D1`), *Invariants* (numbered 1, 2, 3 …), *Considered options* (a table with a *Strengths* column), *Risks and costs*, *More information* (with a non-empty *Revisit when*). `proposed` and `accepted` also require *Rollout* and *Acceptance criteria* and forbid *Verification*; `implemented` requires *Verification* and forbids *Rollout* and *Acceptance criteria*; under *Verification*, an optional *Pending* subsection holds only lines of the two forms shown above, each manual line linking an existing file and each waiting line naming an existing record. *Failure and recovery* and *Open questions* are optional. `verify-decision-format` checks exactly this list.
 
 How to write it:
 
