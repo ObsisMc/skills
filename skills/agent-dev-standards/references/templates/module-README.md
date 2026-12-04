@@ -28,6 +28,12 @@ Facts that must stay true; a change that breaks one needs a decision record and 
 
 ## Allowed dependencies *(required)*
 
+<<If a check enforces imports:>> Enforced by `<<verify-dependency-direction>>`; its configuration in `<<path>>` is the list. Why the boundary is where it is:
+
+- <<e.g. "The editor knows neither the network nor storage, so it can be tested alone.">>
+
+<<If nothing enforces imports:>>
+
 - May import: <<`core/`, `util/`>>
 - Must not import: <<`api/`, anything under `adapters/`>> — <<reason or link to docs/architecture.md#dependency-direction>>
 
@@ -70,6 +76,6 @@ English | [中文](README.zh.md)
 
 - Read the module's exports (its `__init__.py`, `index.ts`, `mod.rs`, `lib.rs`, `mod` declarations, or public package API) to fill *Public surface*. Do not list private helpers.
 - *Invariants* are the hardest to derive. Look for: asserts, validation at entry points, comments that say "must", locks, single-writer patterns, `frozen`/`readonly`, ordering requirements in tests. Everything else is `TODO(owner)`.
-- *Allowed dependencies* come from the import graph you observe plus `docs/architecture.md`. If the observed graph violates the intended direction, record the violation under Known limitations instead of legitimizing it.
+- *Allowed dependencies* come from the import graph you observe plus `docs/architecture.md`. If the observed graph violates the intended direction, record the violation under Known limitations instead of legitimizing it. When a check or lint rule enforces imports, write the reasons and link its configuration; do not copy its lists, which change with every new sub-module.
 - *How to test* must be a command you ran.
 - Skip the *Decisions* section entirely when `docs/decisions/` is empty at generation time; the decisions README tells agents to add the link when they write the first record.

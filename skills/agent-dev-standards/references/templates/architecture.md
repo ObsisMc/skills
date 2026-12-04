@@ -73,6 +73,7 @@ Where new capability goes, so a feature does not become a new core dependency:
 
 - *Current decisions* has one row per scope that has an accepted decision. With no records yet, keep the heading and an empty table; the decisions gate requires the section.
 
+- When a check enforces dependency direction, draw only the top-level modules here and leave finer rules (sub-modules, exceptions) to the check's configuration; the diagram and the config must not both list them.
 - Derive the module table from the survey; derive the dependency graph from actual imports. If the observed graph has cycles or upward imports, draw the *intended* graph and list each violation under a `## Known violations` section with a `TODO(owner)` — do not draw the mess as if it were the design.
 - If a `uml-code-atlas` skill is available and the user wants more than a map, use it for the diagrams and link its output here rather than duplicating.
 - Extension points are only worth listing when the repo has a plugin/adapter/handler pattern. Delete the section otherwise.

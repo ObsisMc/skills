@@ -25,15 +25,16 @@ Run this against any agent-facing document — the root `AGENTS.md` first, then 
 16. **Metaphor where a noun exists.** "boundary", "surface", "shape", "layer" when the exact thing has a name: `HTTP handler`, `response fields`, `ESM exports`, `process boundary`. Name it.
 17. **Status prose in a roadmap.** A summary sentence above the status table, a *State* cell carrying more than its value, a *Note* that reads as a changelog, status words in a stage description. Move the history to the PR or record; keep the value and the date.
 18. **Unpaired translation.** A `README.md` whose `README.<lang>.md` has different sections or an older date. Fix or flag.
+19. **Restated configuration.** A list in prose that a config file or check already holds: test projects, check groups, import rules, commit types, environment variables. It is right on the day it is written and wrong after the next config change, and no gate notices. Delete it and link the file; if readers need the list in the doc, generate it and gate that it is current.
 
 ## In code comments (when reviewing a diff)
 
-19. **Narration.** `// loop over items`, `// return result`, `// initialize`. Delete.
-20. **Restatement of the signature.** A docstring that says `Gets the user by id` above `get_user(id)`. Delete or state what is not in the signature: failure modes, ownership, timing.
-21. **Imagined-state defenses.** `try/except` or null checks that guard states the type system or the caller contract already excludes. Delete unless a real producer can emit that state — then name the producer.
-22. **Type laundering.** `as any`, `as unknown as T`, `# type: ignore` without a reason. Fix the type or explain the exception in place.
-23. **Compatibility without a contract.** Aliases, fallbacks, retries, shims with no named consumer and no removal plan. Delete or record the consumer.
-24. **Single-use helpers.** A function called once whose name adds no domain meaning. Inline.
+20. **Narration.** `// loop over items`, `// return result`, `// initialize`. Delete.
+21. **Restatement of the signature.** A docstring that says `Gets the user by id` above `get_user(id)`. Delete or state what is not in the signature: failure modes, ownership, timing.
+22. **Imagined-state defenses.** `try/except` or null checks that guard states the type system or the caller contract already excludes. Delete unless a real producer can emit that state — then name the producer.
+23. **Type laundering.** `as any`, `as unknown as T`, `# type: ignore` without a reason. Fix the type or explain the exception in place.
+24. **Compatibility without a contract.** Aliases, fallbacks, retries, shims with no named consumer and no removal plan. Delete or record the consumer.
+25. **Single-use helpers.** A function called once whose name adds no domain meaning. Inline.
 
 ## How to report
 
